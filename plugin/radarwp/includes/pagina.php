@@ -186,6 +186,7 @@ function radarwp_pagina() {
 	</div>
 
 	<?php
+	radarwp_riquadro_automatico( $r );
 	$principali = array();
 	$altri      = array();
 	foreach ( $r['esiti'] as $e ) {

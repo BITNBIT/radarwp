@@ -3,7 +3,7 @@
  * Plugin Name:       RadarWP
  * Plugin URI:        https://github.com/BITNBIT/radarwp
  * Description:       Controlla in un clic se il PHP del tuo sito è esposto a PHP2Shell, phpAfterShell e alle falle critiche di PHP del 2026. Semaforo chiaro, messaggio pronto per l'hosting, controllo dei segni di intrusione. Regole aggiornate ogni giorno.
- * Version:           3.0.0
+ * Version:           3.1.0
  * Requires at least: 5.8
  * Requires PHP:      7.2
  * Author:            BITNBIT
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RADARWP_VERSIONE', '3.0.0' );
+define( 'RADARWP_VERSIONE', '3.1.0' );
 define( 'RADARWP_FILE', __FILE__ );
 define( 'RADARWP_DIR', __DIR__ );
 define( 'RADARWP_REPO', 'BITNBIT/radarwp' );
@@ -31,6 +31,7 @@ require_once RADARWP_DIR . '/includes/motore.php';
 require_once RADARWP_DIR . '/includes/aggiornamenti.php';
 require_once RADARWP_DIR . '/includes/controlli.php';
 require_once RADARWP_DIR . '/includes/pagina.php';
+require_once RADARWP_DIR . '/includes/automatico.php';
 
 /**
  * Chi può vedere e usare RadarWP.
@@ -100,6 +101,9 @@ function radarwp_lavoro_giornaliero() {
 	$r     = radarwp_risultato( true );
 	$prima = get_option( 'radarwp_ultimo_stato', '' );
 	update_option( 'radarwp_ultimo_stato', $r['stato'], false );
+	if ( '1' === get_option( 'radarwp_hosting_auto', '0' ) ) {
+		radarwp_invia_hosting( false );
+	}
 	if ( '1' !== get_option( 'radarwp_avvisi_email', '1' ) ) {
 		return;
 	}

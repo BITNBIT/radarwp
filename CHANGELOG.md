@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.1.0] - 2026-12-21
+
+- **Richiesta automatica all'hosting**: l'email dell'assistenza si scrive una volta; quando il sito diventa a rischio RadarWP manda da solo la richiesta con il proprietario in copia, e un sollecito ogni 7 giorni finché il problema resta (al massimo 3).
+- **Cambio di PHP in un clic sugli hosting cPanel**: RadarWP cambia la riga del file .htaccess, apre il sito con la versione nuova e, se non risponde come previsto, rimette subito il file com'era. Pulsante «Torna alla versione di prima».
+
 ## [3.0.0] - 2026-12-21
 
 Prima versione pubblica di RadarWP 3.

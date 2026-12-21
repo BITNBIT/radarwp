@@ -45,6 +45,7 @@ Cosa fa il plugin:
 - ✉️ **Messaggio per l'hosting** già scritto, con la versione giusta per il tuo ramo di PHP (per esempio *8.3.38 o superiore*) e le protezioni da attivare nell'attesa. Pulsanti **Copia** e **Invia per email**.
 - 🔍 **Guarda la configurazione vera**, non solo il numero di versione: FPM, mod_php o LiteSpeed, `session.upload_progress.enabled`, sessioni su file, JIT di OPcache. Ti avvisa se una protezione messa in `.user.ini` **non protegge** (deve stare nel php.ini o nel pool FPM).
 - 🕵️ **Il sito è già stato violato?** Cerca file PHP negli upload (webshell), file eseguiti prima di ogni pagina (`auto_prepend_file`), amministratori creati dopo il 17/10/2026, plugin nascosti in mu-plugins, file di WordPress modificati rispetto agli originali.
+- 🤖 **Ci pensa da solo**: scrivi una volta l'email dell'assistenza del tuo hosting e RadarWP manda lui la richiesta, con te in copia e un sollecito ogni 7 giorni finché non è risolto. Sugli hosting con **cPanel** cambia la versione di PHP in un clic: prova il sito con la versione nuova e, se qualcosa non va, torna indietro da solo.
 - 🔄 **Si aggiorna da solo**: ogni giorno scarica le regole nuove da questo repository e ti manda un'**email se il sito diventa a rischio**. Le nuove versioni del plugin compaiono in **Bacheca → Aggiornamenti** come per qualsiasi plugin.
 - 🔒 **Privacy**: nessun dato del sito viene inviato a nessuno.
 

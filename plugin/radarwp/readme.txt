@@ -4,7 +4,7 @@ Tags: security, php, php2shell, vulnerability, hosting
 Requires at least: 5.8
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 3.0.0
+Stable tag: 3.1.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -20,6 +20,7 @@ RadarWP ti dice in un clic se il tuo sito è a rischio e ti prepara il messaggio
 * **Messaggio per l'hosting già scritto**, con la versione esatta da chiedere. Copia, incolla, fatto.
 * **Controlla la configurazione reale**: versione, tipo di PHP (FPM, mod_php, LiteSpeed), impostazioni come `session.upload_progress.enabled`, JIT, sessioni. Ti avvisa se una protezione messa in `.user.ini` in realtà non protegge.
 * **Il sito è già stato violato?** Cerca file PHP negli upload, file eseguiti prima di ogni pagina, amministratori creati dopo il 17/10/2026, file di WordPress modificati.
+* **Ci pensa da solo**: scrivi una volta l'email dell'assistenza del tuo hosting e RadarWP manda lui la richiesta quando serve. Sugli hosting con cPanel cambia la versione di PHP in un clic, prova il sito e torna indietro da solo se qualcosa non va.
 * **Si aggiorna da solo**: ogni giorno scarica le regole aggiornate da GitHub e ti manda un'email se il sito diventa a rischio. Le nuove versioni del plugin compaiono in Bacheca → Aggiornamenti.
 * **Privacy**: nessun dato del sito viene inviato. Il plugin scarica soltanto il file delle regole.
 
@@ -48,6 +49,10 @@ Alcune distribuzioni Linux correggono le falle senza cambiare il numero di versi
 No. Lavora solo nella bacheca e una volta al giorno in background.
 
 == Changelog ==
+
+= 3.1.0 =
+* Richiesta automatica all'hosting: email dell'assistenza scritta una volta, invio con il proprietario in copia e sollecito ogni 7 giorni.
+* Hosting con cPanel: cambio della versione di PHP in un clic, con prova del sito e ripristino automatico.
 
 = 3.0.0 =
 * Prima versione pubblica: regole di ottobre, novembre e dicembre 2026, messaggio per l'hosting, controlli di intrusione, aggiornamento automatico da GitHub.

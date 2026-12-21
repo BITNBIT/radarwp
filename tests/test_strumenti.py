@@ -120,3 +120,22 @@ class Coerenza(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+@unittest.skipUnless(shutil.which("php"), "PHP non installato")
+class Automatico(unittest.TestCase):
+    def test_funzioni_pure(self):
+        p = subprocess.run(["php", str(BASE / "tests" / "automatico.php")], capture_output=True, text=True, check=True)
+        o = json.loads(p.stdout)
+        self.assertEqual(o["handler"], {"famiglia": "ea-php", "versione": "81", "suffisso": ""})
+        self.assertIn("AddHandler application/x-httpd-ea-php84 .php .php8 .phtml", o["nuovo"])
+        self.assertIn("“ea-php84” package", o["nuovo"])
+        self.assertIn("RewriteEngine On", o["nuovo"])
+        self.assertEqual(o["nuovo_handler"]["versione"], "84")
+        self.assertEqual(o["alt"], {"famiglia": "alt-php", "versione": "74", "suffisso": "___lsphp"})
+        self.assertIn("x-httpd-alt-php83___lsphp .php", o["alt_nuovo"])
+        self.assertIsNone(o["nessuno"])
+        self.assertEqual(o["ramo"], "8.4")
+        self.assertTrue(o["firma_cambia"])
+        self.assertEqual([o[k] for k in ("primo", "subito_dopo", "dopo_7_giorni", "quarto_sollecito", "problema_nuovo")],
+                         [True, False, True, False, True])
