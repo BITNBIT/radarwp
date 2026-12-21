@@ -1,11 +1,23 @@
 name: Release
 
+# Due modi per pubblicare una versione, stesso risultato:
+# - dalla pagina GitHub: Releases → Draft a new release → tag "v3.0.0" → Publish;
+# - da terminale: git tag v3.0.0 && git push origin v3.0.0.
+# Il workflow esegue i test, costruisce plugin, programma portatile e sonda,
+# e li allega alla release (creandola se manca).
+
 on:
+  release:
+    types: [published]
   push:
     tags: ["v*"]
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -29,7 +41,13 @@ jobs:
         run: |
           V=${GITHUB_REF_NAME#v}
           awk -v v="## [$V]" 'index($0,v)==1{f=1;next} /^## \[/{f=0} f' CHANGELOG.md > note.md
-      - name: Pubblica
+      - name: Allega i pacchetti
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --title "RadarWP ${GITHUB_REF_NAME#v}" --notes-file note.md
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "RadarWP ${GITHUB_REF_NAME#v}" --notes-file note.md
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --title "RadarWP ${GITHUB_REF_NAME#v}" --notes-file note.md
+          fi
