@@ -111,21 +111,18 @@ class Coerenza(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("php"), "PHP non installato")
     def test_sonda(self):
-        p = subprocess.run(["php", str(BASE / "sonda" / "radarwp-sonda.php")], capture_output=True, text=True, check=True)
+        p = subprocess.run(["php", str(BASE / "sonda" / "radarwp-sonda.php")], capture_output=True, text=True, encoding="utf-8", check=True)
         d = json.loads(p.stdout)
         self.assertEqual(d["schema"], "radarwp/2")
         self.assertIn("session.upload_progress.enabled", d["ini"])
         self.assertTrue(re.match(r"^\d+\.\d+\.\d+", d["php"]["versione"]))
 
 
-if __name__ == "__main__":
-    unittest.main(verbosity=2)
-
 
 @unittest.skipUnless(shutil.which("php"), "PHP non installato")
 class Automatico(unittest.TestCase):
     def test_funzioni_pure(self):
-        p = subprocess.run(["php", str(BASE / "tests" / "automatico.php")], capture_output=True, text=True, check=True)
+        p = subprocess.run(["php", str(BASE / "tests" / "automatico.php")], capture_output=True, text=True, encoding="utf-8", check=True)
         o = json.loads(p.stdout)
         self.assertEqual(o["handler"], {"famiglia": "ea-php", "versione": "81", "suffisso": ""})
         self.assertIn("AddHandler application/x-httpd-ea-php84 .php .php8 .phtml", o["nuovo"])
@@ -139,3 +136,7 @@ class Automatico(unittest.TestCase):
         self.assertTrue(o["firma_cambia"])
         self.assertEqual([o[k] for k in ("primo", "subito_dopo", "dopo_7_giorni", "quarto_sollecito", "problema_nuovo")],
                          [True, False, True, False, True])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
