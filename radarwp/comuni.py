@@ -20,7 +20,8 @@ def cartella_uscita(prefisso, uscita=None):
 
 
 def scrivi(percorso, testo):
-    Path(percorso).write_text(testo, encoding="utf-8", newline="\n")
+    with open(percorso, "w", encoding="utf-8", newline="\n") as f:
+        f.write(testo)
 
 
 def apri(percorso):
