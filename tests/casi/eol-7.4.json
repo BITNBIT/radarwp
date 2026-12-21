@@ -1,0 +1,21 @@
+{
+ "oggi": "2026-12-21",
+ "fatti": {
+  "php": {
+   "versione": "7.4.33",
+   "sapi": "fpm-fcgi",
+   "os": "Linux",
+   "zts": false
+  },
+  "ini": {
+   "session.upload_progress.enabled": {
+    "globale": "1",
+    "locale": "1"
+   },
+   "session.save_handler": {
+    "globale": "files",
+    "locale": "files"
+   }
+  }
+ }
+}

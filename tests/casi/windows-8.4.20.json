@@ -1,0 +1,18 @@
+{
+ "oggi": "2026-12-21",
+ "fatti": {
+  "php": {
+   "versione": "8.4.20",
+   "sapi": "cgi-fcgi",
+   "os": "Windows",
+   "zts": true
+  },
+  "ini": {
+   "session.upload_progress.enabled": null,
+   "error_log": {
+    "globale": "syslog",
+    "locale": "syslog"
+   }
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "oggi": "2026-12-21",
+ "fatti": {
+  "sito": {
+   "nome": "Negozio",
+   "indirizzo": "negozio.example"
+  },
+  "php": {
+   "versione": "8.3.30",
+   "sapi": "fpm-fcgi",
+   "os": "Linux",
+   "zts": false
+  },
+  "locale_ctype": "C",
+  "db": {
+   "charset": "utf8mb4"
+  },
+  "ini": {
+   "session.upload_progress.enabled": {
+    "globale": "1",
+    "locale": "0"
+   },
+   "session.save_handler": {
+    "globale": "files",
+    "locale": "files"
+   },
+   "opcache.enable": {
+    "globale": "1",
+    "locale": "1"
+   },
+   "opcache.jit": {
+    "globale": "tracing",
+    "locale": "tracing"
+   },
+   "opcache.jit_buffer_size": {
+    "globale": "0",
+    "locale": "0"
+   },
+   "error_log": {
+    "globale": "",
+    "locale": ""
+   },
+   "fatal_error_backtraces": null,
+   "zend.exception_ignore_args": {
+    "globale": "0",
+    "locale": "0"
+   }
+  }
+ }
+}

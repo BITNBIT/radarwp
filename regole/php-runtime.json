@@ -1,0 +1,608 @@
+{
+  "schema": "radarwp-regole/1",
+  "versione": 2026122101,
+  "aggiornate": "2026-12-21",
+  "consigliata": "8.4",
+  "rami": {
+    "8.2": {
+      "fine_supporto": "2026-12-31",
+      "ultima": "8.2.37"
+    },
+    "8.3": {
+      "fine_supporto": "2027-12-31",
+      "ultima": "8.3.38"
+    },
+    "8.4": {
+      "fine_supporto": "2028-12-31",
+      "ultima": "8.4.29"
+    },
+    "8.5": {
+      "fine_supporto": "2029-12-31",
+      "ultima": "8.5.14"
+    },
+    "8.6": {
+      "fine_supporto": "2030-12-31",
+      "ultima": "8.6.1"
+    }
+  },
+  "regole": [
+    {
+      "id": "fine-supporto",
+      "tipo": "supporto",
+      "nome": "Versione di PHP ancora supportata",
+      "cve": [],
+      "gravita": "critica",
+      "spiegazione": "Quando una versione di PHP esce dal supporto non riceve più correzioni di sicurezza: ogni nuova falla resta aperta per sempre.",
+      "cosa_fare": "Chiedi all'hosting di passare a una versione di PHP ancora supportata.",
+      "fonti": [
+        "https://www.php.net/supported-versions.php"
+      ]
+    },
+    {
+      "id": "php2shell-oom",
+      "nome": "PHP2Shell: memoria esaurita durante la richiesta",
+      "cve": [
+        "CVE-2026-109618"
+      ],
+      "gravita": "critica",
+      "pubblicata": "2026-10-21",
+      "corretta_in": {
+        "8.2": "8.2.35",
+        "8.3": "8.3.36",
+        "8.4": "8.4.27",
+        "8.5": "8.5.12",
+        "8.6": "8.6.0"
+      },
+      "rami_vecchi": "possibile",
+      "solo_web": true,
+      "condizioni": [],
+      "mitigazioni": [],
+      "spiegazione": "Una richiesta costruita apposta fa esaurire la memoria a PHP prima che il sito venga caricato e permette di eseguire comandi sul server senza password. Nessun plugin di sicurezza può fermarla perché avviene prima di WordPress.",
+      "cosa_fare": "Solo l'aggiornamento di PHP la chiude. Un firewall di rete (per esempio Cloudflare) riduce il rischio nel frattempo.",
+      "fonti": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-109618",
+        "https://www.f5.com/labs/articles/php2shell-exploitation-attempts-observed"
+      ]
+    },
+    {
+      "id": "php2shell-upload-progress",
+      "nome": "PHP2Shell: stato di sessione riusato dopo la liberazione",
+      "cve": [
+        "CVE-2026-109619"
+      ],
+      "gravita": "critica",
+      "pubblicata": "2026-10-21",
+      "corretta_in": {
+        "8.2": "8.2.35",
+        "8.3": "8.3.36",
+        "8.4": "8.4.27",
+        "8.5": "8.5.12",
+        "8.6": "8.6.0"
+      },
+      "rami_vecchi": "possibile",
+      "solo_web": true,
+      "condizioni": [],
+      "mitigazioni": [
+        {
+          "fatto": "ini.session.upload_progress.enabled",
+          "test": "falso",
+          "efficacia": "parziale",
+          "testo": "session.upload_progress.enabled è disattivato nel php.ini o nel pool: blocca i percorsi d'attacco confermati, non tutte le varianti."
+        }
+      ],
+      "spiegazione": "Sfrutta la funzione che misura l'avanzamento degli upload, attiva di serie, per eseguire codice sul server senza password.",
+      "cosa_fare": "Aggiorna PHP. Nel frattempo chiedi all'hosting session.upload_progress.enabled = 0 nel php.ini o nel pool FPM (non in .user.ini).",
+      "fonti": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-109619"
+      ]
+    },
+    {
+      "id": "upload-progress-serializer",
+      "nome": "Sessione letta con un formato diverso da quello scritto",
+      "cve": [
+        "CVE-2026-115560"
+      ],
+      "gravita": "critica",
+      "pubblicata": "2026-10-23",
+      "corretta_in": {
+        "8.2": "8.2.36",
+        "8.3": "8.3.37",
+        "8.4": "8.4.28",
+        "8.5": "8.5.13",
+        "8.6": "8.6.0"
+      },
+      "rami_vecchi": "possibile",
+      "solo_web": true,
+      "condizioni": [
+        {
+          "fatto": "ini.session.upload_progress.enabled",
+          "test": "vero",
+          "testo": "Avanzamento upload attivo"
+        },
+        {
+          "fatto": "app.serializzatore_cambiato",
+          "test": "vero",
+          "testo": "Un'applicazione cambia session.serialize_handler durante l'esecuzione o più applicazioni condividono le stesse sessioni"
+        }
+      ],
+      "mitigazioni": [],
+      "spiegazione": "Se un programma legge le sessioni con un formato diverso da quello usato per scriverle, una richiesta anonima può inserire oggetti PHP e arrivare a eseguire codice.",
+      "cosa_fare": "Aggiorna PHP oppure imposta session.upload_progress.enabled = 0 nel php.ini o nel pool FPM.",
+      "fonti": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-115560"
+      ]
+    },
+    {
+      "id": "phpaftershell",
+      "nome": "phpAfterShell: file di sessione scritto a metà",
+      "cve": [
+        "CVE-2026-126714"
+      ],
+      "gravita": "critica",
+      "pubblicata": "2026-11-19",
+      "corretta_in": {
+        "8.2": "8.2.36",
+        "8.3": "8.3.37",
+        "8.4": "8.4.28",
+        "8.5": "8.5.13",
+        "8.6": "8.6.0"
+      },
+      "rami_vecchi": "possibile",
+      "solo_web": true,
+      "condizioni": [
+        {
+          "fatto": "ini.session.save_handler",
+          "test": "uguale",
+          "valore": "files",
+          "testo": "Sessioni salvate su file (impostazione predefinita)"
+        },
+        {
+          "fatto": "app.scrittura_sessione_interrotta",
+          "test": "vero",
+          "testo": "La scrittura della sessione viene interrotta (memoria o tempo esauriti) e l'applicazione contiene classi sfruttabili"
+        }
+      ],
+      "mitigazioni": [
+        {
+          "fatto": "ini.session.upload_progress.enabled",
+          "test": "falso",
+          "efficacia": "parziale",
+          "testo": "Avanzamento upload disattivato: riduce l'esposizione ma non la chiude."
+        }
+      ],
+      "spiegazione": "Un file di sessione scritto a metà viene riletto come oggetti PHP: con le condizioni giuste permette di eseguire codice. Le sessioni su Redis o database non sono interessate.",
+      "cosa_fare": "Aggiorna PHP. Disattivare l'avanzamento upload e il riuso delle connessioni FastCGI riduce il rischio ma non lo elimina.",
+      "fonti": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-126714"
+      ]
+    },
+    {
+      "id": "fpm-request-smuggling",
+      "nome": "PHP-FPM: richiesta nascosta nel corpo di un'altra",
+      "cve": [
+        "CVE-2026-129289"
+      ],
+      "gravita": "critica",
+      "pubblicata": "2026-11-19",
+      "corretta_in": {
+        "8.2": "8.2.36",
+        "8.3": "8.3.37",
+        "8.4": "8.4.28",
+        "8.5": "8.5.13",
+        "8.6": "8.6.0"
+      },
+      "rami_vecchi": "si",
+      "solo_web": true,
+      "condizioni": [
+        {
+          "fatto": "php.sapi",
+          "test": "in",
+          "valore": [
+            "fpm-fcgi",
+            "cgi-fcgi",
+            "litespeed"
+          ],
+          "testo": "PHP gira tramite FastCGI"
+        },
+        {
+          "fatto": "app.fastcgi_keep_conn",
+          "test": "vero",
+          "testo": "Il web server riusa le connessioni FastCGI (nginx fastcgi_keep_conn on, Apache enablereuse=on)"
+        }
+      ],
+      "mitigazioni": [],
+      "spiegazione": "Se il web server riusa le connessioni verso PHP-FPM, i byte avanzati di una richiesta diventano una seconda richiesta che può eseguire codice. Con la chiusura della connessione a ogni richiesta (impostazione predefinita) non succede.",
+      "cosa_fare": "Aggiorna PHP. Nel frattempo chiedi all'hosting fastcgi_keep_conn off (nginx) o enablereuse=off (Apache).",
+      "fonti": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-129289"
+      ]
+    },
+    {
+      "id": "date-timezone-cache",
+      "nome": "Cache dei fusi orari riusata dopo la liberazione",
+      "cve": [
+        "CVE-2026-129496"
+      ],
+      "gravita": "critica",
+      "pubblicata": "2026-11-19",
+      "corretta_in": {
+        "8.2": "8.2.36",
+        "8.3": "8.3.37",
+        "8.4": "8.4.28",
+        "8.5": "8.5.13",
+        "8.6": "8.6.0"
+      },
+      "rami_vecchi": "possibile",
+      "solo_web": true,
+      "condizioni": [
+        {
+          "fatto": "php.zts",
+          "test": "falso",
+          "testo": "PHP compilato senza thread safety (il caso più comune)"
+        },
+        {
+          "fatto": "ini.error_log",
+          "test": "log_su_file",
+          "testo": "Gli errori vengono scritti su un file"
+        },
+        {
+          "fatto": "app.avviso_avvio",
+          "test": "vero",
+          "testo": "PHP registra un avviso già all'avvio"
+        }
+      ],
+      "mitigazioni": [],
+      "spiegazione": "Un avviso scritto nel file di log all'avvio di PHP lascia un puntatore non valido nell'estensione Date.",
+      "cosa_fare": "Aggiorna PHP. Nel frattempo elimina gli avvisi di avvio dal log, oppure manda gli errori a syslog, e riavvia PHP.",
+      "fonti": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-129496"
+      ]
+    },
+    {
+      "id": "session-shutdown-uaf",
+      "nome": "Chiusura della sessione interrotta",
+      "cve": [
+        "CVE-2026-129481"
+      ],
+      "gravita": "critica",
+      "pubblicata": "2026-11-19",
+      "rami": [
+        "8.3",
+        "8.4",
+        "8.5",
+        "8.6"
+      ],
+      "corretta_in": {
+        "8.3": "8.3.37",
+        "8.4": "8.4.28",
+        "8.5": "8.5.13",
+        "8.6": "8.6.0"
+      },
+      "rami_vecchi": "no",
+      "solo_web": true,
+      "condizioni": [
+        {
+          "fatto": "app.errore_in_shutdown",
+          "test": "vero",
+          "testo": "Un errore fatale avviene in una funzione di chiusura (per esempio un wrapper di stream personalizzato)"
+        }
+      ],
+      "mitigazioni": [],
+      "spiegazione": "Correzione incompleta di PHP2Shell: un errore fatale durante la chiusura della richiesta lascia memoria già liberata in uso.",
+      "cosa_fare": "Aggiorna PHP.",
+      "fonti": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-129481"
+      ]
+    },
+    {
+      "id": "fatal-backtrace-ini",
+      "nome": "Backtrace di errore fatale riusato (PHP 8.5)",
+      "cve": [
+        "CVE-2026-129182"
+      ],
+      "gravita": "critica",
+      "pubblicata": "2026-11-19",
+      "rami": [
+        "8.5"
+      ],
+      "corretta_in": {
+        "8.5": "8.5.13"
+      },
+      "rami_vecchi": "no",
+      "solo_web": true,
+      "condizioni": [
+        {
+          "fatto": "app.ini_per_cartella_con_errore",
+          "test": "vero",
+          "testo": "Impostazioni per cartella (.user.ini, PHP_VALUE) che causano un errore fatale al ripristino"
+        }
+      ],
+      "mitigazioni": [
+        {
+          "fatto": "ini.fatal_error_backtraces",
+          "test": "falso",
+          "efficacia": "piena",
+          "testo": "fatal_error_backtraces = 0"
+        }
+      ],
+      "spiegazione": "Su PHP 8.5 un backtrace di errore fatale può essere riusato dopo la fine della richiesta.",
+      "cosa_fare": "Aggiorna PHP o imposta fatal_error_backtraces = 0.",
+      "fonti": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-129182"
+      ]
+    },
+    {
+      "id": "magic-method-backtrace",
+      "nome": "Backtrace di __call riusato (PHP 8.5)",
+      "cve": [
+        "CVE-2026-129474"
+      ],
+      "gravita": "critica",
+      "pubblicata": "2026-11-19",
+      "rami": [
+        "8.5"
+      ],
+      "corretta_in": {
+        "8.5": "8.5.13"
+      },
+      "rami_vecchi": "no",
+      "solo_web": true,
+      "condizioni": [
+        {
+          "fatto": "app.errore_in_call",
+          "test": "vero",
+          "testo": "Un errore fatale entrando in __call() o __callStatic()"
+        }
+      ],
+      "mitigazioni": [
+        {
+          "fatto": "ini.zend.exception_ignore_args",
+          "test": "vero",
+          "efficacia": "piena",
+          "testo": "zend.exception_ignore_args = On"
+        },
+        {
+          "fatto": "ini.fatal_error_backtraces",
+          "test": "falso",
+          "efficacia": "piena",
+          "testo": "fatal_error_backtraces = 0"
+        }
+      ],
+      "spiegazione": "Su PHP 8.5 i backtrace dei metodi magici possono riusare memoria già liberata.",
+      "cosa_fare": "Aggiorna PHP, oppure imposta zend.exception_ignore_args = On e fatal_error_backtraces = 0.",
+      "fonti": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-129474"
+      ]
+    },
+    {
+      "id": "shell-escape-multibyte",
+      "nome": "Comandi di sistema con caratteri asiatici multibyte",
+      "cve": [
+        "CVE-2026-128988"
+      ],
+      "gravita": "critica",
+      "pubblicata": "2026-12-17",
+      "corretta_in": {
+        "8.2": "8.2.37",
+        "8.3": "8.3.38",
+        "8.4": "8.4.29",
+        "8.5": "8.5.14",
+        "8.6": "8.6.1"
+      },
+      "rami_vecchi": "possibile",
+      "solo_web": false,
+      "condizioni": [
+        {
+          "una_di": [
+            {
+              "fatto": "locale_ctype",
+              "test": "contiene_uno",
+              "valore": [
+                "gbk",
+                "gb18030",
+                "gb2312",
+                "big5",
+                "sjis",
+                "shift_jis",
+                "euc-tw",
+                "euctw"
+              ]
+            },
+            {
+              "fatto": "php.os",
+              "test": "uguale",
+              "valore": "windows"
+            }
+          ],
+          "testo": "Codifica locale multibyte asiatica (GBK, GB18030, Big5, Shift_JIS) o Windows con code page a doppio byte"
+        },
+        {
+          "fatto": "app.dati_in_comandi",
+          "test": "vero",
+          "testo": "Dati della richiesta arrivano a escapeshellcmd() o al quinto argomento di mail()"
+        }
+      ],
+      "mitigazioni": [],
+      "spiegazione": "Con alcune codifiche asiatiche l'escape dei comandi di sistema salta un carattere e permette di iniettare comandi.",
+      "cosa_fare": "Aggiorna PHP. Nel frattempo usa una codifica C o UTF-8 per PHP e per la shell.",
+      "fonti": [
+        "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp"
+      ]
+    },
+    {
+      "id": "mysqlnd-gb18030",
+      "nome": "SQL injection con connessione MySQL in gb18030",
+      "cve": [
+        "CVE-2026-151070"
+      ],
+      "gravita": "critica",
+      "pubblicata": "2026-12-17",
+      "corretta_in": {
+        "8.2": "8.2.37",
+        "8.3": "8.3.38",
+        "8.4": "8.4.29",
+        "8.5": "8.5.14",
+        "8.6": "8.6.1"
+      },
+      "rami_vecchi": "possibile",
+      "solo_web": false,
+      "condizioni": [
+        {
+          "fatto": "php.mysqlnd",
+          "test": "vero",
+          "testo": "Driver MySQL nativo (mysqlnd) caricato"
+        },
+        {
+          "fatto": "db.charset",
+          "test": "uguale",
+          "valore": "gb18030",
+          "testo": "Connessione al database con set di caratteri gb18030"
+        }
+      ],
+      "mitigazioni": [],
+      "spiegazione": "Con il set di caratteri gb18030 l'escape delle stringhe verso MySQL lascia passare SQL injection. Con utf8mb4, come WordPress di serie, non succede.",
+      "cosa_fare": "Aggiorna PHP e usa utf8mb4 come set di caratteri della connessione.",
+      "fonti": [
+        "https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph"
+      ]
+    },
+    {
+      "id": "modphp-errordocument",
+      "nome": "mod_php: reindirizzamento di Apache dentro una richiesta PHP",
+      "cve": [
+        "CVE-2026-151113"
+      ],
+      "gravita": "critica",
+      "pubblicata": "2026-12-17",
+      "corretta_in": {
+        "8.2": "8.2.37",
+        "8.3": "8.3.38",
+        "8.4": "8.4.29",
+        "8.5": "8.5.14",
+        "8.6": "8.6.1"
+      },
+      "rami_vecchi": "si",
+      "solo_web": true,
+      "condizioni": [
+        {
+          "fatto": "php.sapi",
+          "test": "uguale",
+          "valore": "apache2handler",
+          "testo": "PHP gira come modulo di Apache (mod_php)"
+        },
+        {
+          "fatto": "app.errordocument_php",
+          "test": "vero",
+          "testo": "Una pagina di errore di Apache (ErrorDocument) è uno script PHP"
+        }
+      ],
+      "mitigazioni": [],
+      "spiegazione": "Con PHP come modulo di Apache, un reindirizzamento interno durante una richiesta PHP usa memoria già liberata.",
+      "cosa_fare": "Aggiorna PHP. Nel frattempo usa le pagine di errore predefinite di Apache oppure passa a PHP-FPM.",
+      "fonti": [
+        "https://github.com/php/php-src/security/advisories/GHSA-6mvj-rw88-vq2q"
+      ]
+    },
+    {
+      "id": "modphp-virtual-ssi",
+      "nome": "mod_php: script incluso con virtual() o SSI interrotto",
+      "cve": [
+        "CVE-2026-150630"
+      ],
+      "gravita": "critica",
+      "pubblicata": "2026-12-17",
+      "corretta_in": {
+        "8.2": "8.2.37",
+        "8.3": "8.3.38",
+        "8.4": "8.4.29",
+        "8.5": "8.5.14",
+        "8.6": "8.6.1"
+      },
+      "rami_vecchi": "si",
+      "solo_web": true,
+      "condizioni": [
+        {
+          "fatto": "php.sapi",
+          "test": "uguale",
+          "valore": "apache2handler",
+          "testo": "PHP gira come modulo di Apache (mod_php)"
+        },
+        {
+          "fatto": "app.virtual_o_ssi",
+          "test": "vero",
+          "testo": "L'applicazione include PHP tramite virtual() o SSI"
+        }
+      ],
+      "mitigazioni": [],
+      "spiegazione": "Con PHP come modulo di Apache, l'interruzione di uno script incluso con virtual() o SSI corrompe la memoria.",
+      "cosa_fare": "Aggiorna PHP, evita virtual() e SSI oppure passa a PHP-FPM.",
+      "fonti": [
+        "https://github.com/php/php-src/security/advisories/GHSA-q3c8-9r63-7m6r"
+      ]
+    },
+    {
+      "id": "opcache-jit-stale",
+      "nome": "OPcache JIT: puntatori non validi dopo un crash",
+      "cve": [
+        "CVE-2026-150691"
+      ],
+      "gravita": "critica",
+      "pubblicata": "2026-12-17",
+      "corretta_in": {
+        "8.2": "8.2.37",
+        "8.3": "8.3.38",
+        "8.4": "8.4.29",
+        "8.5": "8.5.14",
+        "8.6": "8.6.1"
+      },
+      "rami_vecchi": "possibile",
+      "solo_web": true,
+      "condizioni": [
+        {
+          "fatto": "php.sapi",
+          "test": "in",
+          "valore": [
+            "fpm-fcgi",
+            "apache2handler"
+          ],
+          "testo": "PHP-FPM o modulo di Apache"
+        },
+        {
+          "fatto": "ini.opcache.enable",
+          "test": "vero",
+          "testo": "OPcache attivo"
+        },
+        {
+          "fatto": "ini.opcache.jit",
+          "test": "non_in",
+          "valore": [
+            "disable",
+            "off",
+            "0",
+            "",
+            "false",
+            "no"
+          ],
+          "testo": "JIT attivo"
+        },
+        {
+          "fatto": "ini.opcache.jit_buffer_size",
+          "test": "byte_maggiore",
+          "valore": 0,
+          "testo": "Memoria JIT assegnata"
+        },
+        {
+          "fatto": "app.processo_terminato_in_compilazione",
+          "test": "vero",
+          "testo": "Un processo PHP viene terminato mentre compila"
+        }
+      ],
+      "mitigazioni": [],
+      "spiegazione": "Con il JIT attivo (non è di serie), un processo terminato durante la compilazione lascia puntatori non validi nella memoria condivisa.",
+      "cosa_fare": "Aggiorna PHP oppure disattiva il JIT con opcache.jit = disable.",
+      "fonti": [
+        "https://github.com/php/php-src/security/advisories/GHSA-72xx-jh52-448m"
+      ]
+    }
+  ]
+}

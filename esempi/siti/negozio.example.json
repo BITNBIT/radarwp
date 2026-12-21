@@ -1,0 +1,97 @@
+{
+ "schema": "radarwp/2",
+ "generato": "2026-12-21T10:00:00Z",
+ "php": {
+  "versione": "8.3.30",
+  "sapi": "fpm-fcgi",
+  "os": "Linux",
+  "zts": false,
+  "mysqlnd": true,
+  "estensioni": [
+   "Zend OPcache",
+   "session",
+   "mysqlnd",
+   "mysqli",
+   "date"
+  ]
+ },
+ "server": {
+  "software": "nginx"
+ },
+ "locale_ctype": "C",
+ "ini": {
+  "session.upload_progress.enabled": {
+   "globale": "1",
+   "locale": "0"
+  },
+  "session.upload_progress.name": {
+   "globale": "PHP_SESSION_UPLOAD_PROGRESS",
+   "locale": "PHP_SESSION_UPLOAD_PROGRESS"
+  },
+  "session.save_handler": {
+   "globale": "files",
+   "locale": "files"
+  },
+  "session.serialize_handler": {
+   "globale": "php",
+   "locale": "php"
+  },
+  "opcache.enable": {
+   "globale": "1",
+   "locale": "1"
+  },
+  "opcache.jit": {
+   "globale": "tracing",
+   "locale": "tracing"
+  },
+  "opcache.jit_buffer_size": {
+   "globale": "0",
+   "locale": "0"
+  },
+  "fatal_error_backtraces": null,
+  "zend.exception_ignore_args": {
+   "globale": "1",
+   "locale": "1"
+  },
+  "error_log": {
+   "globale": "",
+   "locale": ""
+  },
+  "log_errors": {
+   "globale": "1",
+   "locale": "1"
+  },
+  "memory_limit": {
+   "globale": "256M",
+   "locale": "256M"
+  },
+  "post_max_size": {
+   "globale": "64M",
+   "locale": "64M"
+  },
+  "mail.force_extra_parameters": {
+   "globale": "",
+   "locale": ""
+  },
+  "auto_prepend_file": {
+   "globale": "",
+   "locale": ""
+  },
+  "auto_append_file": {
+   "globale": "",
+   "locale": ""
+  },
+  "default_charset": {
+   "globale": "UTF-8",
+   "locale": "UTF-8"
+  }
+ },
+ "sito": {
+  "nome": "Negozio di esempio",
+  "indirizzo": "negozio.example",
+  "piattaforma": "WordPress 6.9"
+ },
+ "db": {
+  "charset": "utf8mb4"
+ }
+}

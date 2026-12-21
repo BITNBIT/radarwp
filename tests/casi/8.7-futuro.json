@@ -1,0 +1,9 @@
+{
+ "oggi": "2026-12-21",
+ "fatti": {
+  "php": {
+   "versione": "8.7.0",
+   "sapi": "fpm-fcgi"
+  }
+ }
+}

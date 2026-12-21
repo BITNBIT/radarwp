@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests
+      - name: Controlla che il tag corrisponda alla versione
+        run: |
+          V=$(python -c "import radarwp;print(radarwp.VERSIONE)")
+          test "v$V" = "${GITHUB_REF_NAME}"
+      - run: python strumenti/costruisci.py
+      - name: Note di rilascio dal CHANGELOG
+        run: |
+          V=${GITHUB_REF_NAME#v}
+          awk -v v="## [$V]" 'index($0,v)==1{f=1;next} /^## \[/{f=0} f' CHANGELOG.md > note.md
+      - name: Pubblica
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "RadarWP ${GITHUB_REF_NAME#v}" --notes-file note.md

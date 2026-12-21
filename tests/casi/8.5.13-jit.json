@@ -1,0 +1,30 @@
+{
+ "oggi": "2026-12-21",
+ "fatti": {
+  "php": {
+   "versione": "8.5.13",
+   "sapi": "fpm-fcgi",
+   "os": "Linux",
+   "zts": false
+  },
+  "ini": {
+   "opcache.enable": {
+    "globale": "1",
+    "locale": "1"
+   },
+   "opcache.jit": {
+    "globale": "tracing",
+    "locale": "tracing"
+   },
+   "opcache.jit_buffer_size": {
+    "globale": "64M",
+    "locale": "64M"
+   },
+   "fatal_error_backtraces": {
+    "globale": "0",
+    "locale": "0"
+   }
+  },
+  "locale_ctype": "zh_CN.GBK"
+ }
+}

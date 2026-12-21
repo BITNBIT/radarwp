@@ -1,0 +1,59 @@
+name: Regole aggiornate ogni giorno
+
+# Legge i rilasci ufficiali di php.net e, se ci sono novità, aggiorna regole/php-runtime.json.
+# Plugin e programma scaricano il file aggiornato da qui entro poche ore.
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: regole
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Confronta con php.net
+        id: aggiorna
+        run: |
+          set +e
+          python strumenti/aggiorna_regole.py
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" != "0" ] && [ "$code" != "10" ]; then exit 1; fi
+      - name: Verifica le regole nuove
+        if: steps.aggiorna.outputs.code == '0'
+        run: python -m unittest discover -s tests
+      - name: Pubblica
+        if: steps.aggiorna.outputs.code == '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add regole/php-runtime.json plugin/radarwp/regole/php-runtime.json
+          git commit -m "Regole aggiornate automaticamente da php.net ($(date -u +%F))"
+          git push
+      - name: Segnala un problema
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(gh issue list --label regole --state open --json number -q '.[].number')" ]; then
+            gh label create regole --color D93F0B --description "Aggiornamento automatico delle regole" 2>/dev/null || true
+            gh issue create --label regole --title "Aggiornamento automatico delle regole non riuscito" \
+              --body "Il controllo giornaliero dei rilasci di php.net non è andato a buon fine: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          fi

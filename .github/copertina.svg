@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t d">
+  <title id="t">RadarWP: controllo PHP2Shell e phpAfterShell per WordPress</title>
+  <desc id="d">Semaforo in un clic, messaggio pronto per l'hosting, regole aggiornate ogni giorno.</desc>
+  <defs>
+    <linearGradient id="sfondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1f2c"/>
+      <stop offset="1" stop-color="#123a4f"/>
+    </linearGradient>
+    <radialGradient id="alone" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#61e0bd" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#61e0bd" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fascio" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#61e0bd" stop-opacity="0"/>
+      <stop offset="1" stop-color="#61e0bd" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#sfondo)"/>
+  <g transform="translate(985 320)">
+    <circle r="270" fill="url(#alone)"/>
+    <g fill="none" stroke="#61e0bd" stroke-opacity="0.35" stroke-width="2">
+      <circle r="250"/><circle r="185"/><circle r="120"/><circle r="55"/>
+      <line x1="-250" y1="0" x2="250" y2="0"/><line x1="0" y1="-250" x2="0" y2="250"/>
+    </g>
+    <path d="M0 0 L250 0 A250 250 0 0 0 176.8 -176.8 Z" fill="url(#fascio)"/>
+    <line x1="0" y1="0" x2="250" y2="0" stroke="#8ff0d6" stroke-width="3"/>
+    <circle cx="118" cy="-92" r="15" fill="#e5484d"/><circle cx="118" cy="-92" r="28" fill="none" stroke="#e5484d" stroke-opacity="0.45" stroke-width="3"/>
+    <circle cx="-140" cy="60" r="13" fill="#f2b632"/><circle cx="-140" cy="60" r="24" fill="none" stroke="#f2b632" stroke-opacity="0.45" stroke-width="3"/>
+    <circle cx="40" cy="160" r="12" fill="#2fbf71"/>
+    <circle cx="-60" cy="-170" r="10" fill="#2fbf71"/>
+    <circle r="7" fill="#8ff0d6"/>
+  </g>
+  <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" fill="#ffffff">
+    <text x="80" y="118" font-size="24" fill="#8ff0d6" letter-spacing="3">BITNBIT · GRATUITO E OPEN SOURCE</text>
+    <text x="76" y="222" font-size="104" font-weight="700" letter-spacing="-3">RadarWP</text>
+    <text x="80" y="290" font-size="38" font-weight="600">Il tuo sito WordPress è esposto</text>
+    <text x="80" y="338" font-size="38" font-weight="600">a PHP2Shell e phpAfterShell?</text>
+    <text x="80" y="404" font-size="26" fill="#c6dfe9">Semaforo in 1 clic · messaggio pronto per l'hosting</text>
+    <text x="80" y="442" font-size="26" fill="#c6dfe9">segni di intrusione · regole aggiornate ogni giorno</text>
+    <g font-size="20" font-weight="600">
+      <rect x="80" y="490" width="200" height="40" rx="20" fill="#e5484d"/><text x="180" y="517" text-anchor="middle">CVE-2026-109618</text>
+      <rect x="292" y="490" width="200" height="40" rx="20" fill="#e5484d"/><text x="392" y="517" text-anchor="middle">CVE-2026-109619</text>
+      <rect x="504" y="490" width="200" height="40" rx="20" fill="#f2b632"/><text x="604" y="517" text-anchor="middle" fill="#1d2327">CVE-2026-126714</text>
+      <rect x="80" y="542" width="268" height="40" rx="20" fill="#2fbf71"/><text x="214" y="569" text-anchor="middle">+ falle di dicembre 2026</text>
+      <rect x="360" y="542" width="344" height="40" rx="20" fill="none" stroke="#8ff0d6" stroke-width="2"/><text x="532" y="569" text-anchor="middle" fill="#8ff0d6">PHP 8.2 fuori supporto 31/12</text>
+    </g>
+  </g>
+</svg>
